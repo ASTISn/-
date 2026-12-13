@@ -7,7 +7,7 @@ const projectRoot=resolve(import.meta.dirname,'..');
 const sourceRoot=resolve(projectRoot,'dist');
 const hash=data=>createHash('sha256').update(data).digest('hex');
 export function validateBase(base) {
- if(base!=='/'&&!/^\/[a-z][a-z0-9-]*\/$/.test(base))throw Error('Base must be / or one lowercase directory such as /webdemo/');
+ if(base!=='/'&&base!=='/-/'&&!/^\\/[a-z][a-z0-9-]*\\/$/.test(base))throw Error('Base must be /, /-/ for this repository name, or one lowercase directory such as /webdemo/');
  return base;
 }
 export function validateSiteOrigin(value) {

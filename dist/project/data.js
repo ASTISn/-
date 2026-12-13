@@ -65,6 +65,34 @@ export async function loadProjects() {
     {href:recommendation.url+'#readme',label:text('Read the README','阅读 README')},
     {kind:'report-notice',label:text('More GitHub projects','更多 GitHub 项目')}],
   };
+  if (item.id === 'aievent-web' || item.id === 'design-01') {
+   const borrowed = item.id === 'aievent-web';
+   const videoUrl = 'https://pan.baidu.com/s/1euqKG73Zn617awRjJFo8lw?pwd=ytx1';
+   const title = borrowed ? text('Borrowed Shadows','借影') : text('Ten Seconds to the Truth','十秒真相');
+   const summary = borrowed
+    ? text('An AI animated short inspired by Chinese folklore and oriental dark fantasy.','一部以中国民俗文化与东方志怪美学为创作基础的 AI 动画短片。')
+    : text('An AI live-action short drama built around everyday digital communication and human interaction.','一部以现实生活与数字信息为叙事背景的真人 AI 短剧。');
+   const description = borrowed ? [
+    text('Combining puppet-like 3D aesthetics, traditional paper-art motifs and cinematic lighting, the project builds an atmospheric narrative world rooted in cultural storytelling.','作品融合三维木偶质感、传统纸艺视觉语言与电影化光影，通过纸人、油灯、古村落及人物形象等视觉元素，构建具有悬疑氛围的叙事世界。'),
+    text('The visual development explores rough paper, cloth, bamboo and wood textures, restrained expressions, layered silhouettes and a dark folk-inspired atmosphere.','视觉开发围绕纸张、粗布、竹木等材质展开，结合克制的人物表演、层次化剪影与民俗志怪氛围，探索东方文化的影像表达。'),
+    text('My role covered the complete production process, from the initial concept and script to visual development, AI generation and post-production.','本人全流程参与项目制作，涵盖前期创意、剧本策划、视觉开发、AI 生成及后期制作。')
+   ] : [
+    text('Through character dialogue, computer operations and mobile chat details, the film combines familiar everyday settings with dramatic storytelling.','作品通过人物对话、电脑操作、手机聊天记录等影像细节推动剧情发展，将日常化场景与戏剧性叙事结合。'),
+    text('The project explores AI-generated live-action filmmaking through character design, cinematic framing, shot continuity and screen-based visual storytelling.','项目从人物设定、电影化构图、镜头连续性与屏幕信息叙事等方面，探索真人 AI 影像的影视化呈现方式。'),
+    text('My role covered the complete production process, from story concept and scriptwriting to AI video generation, editing and sound post-production.','本人全流程参与项目制作，涵盖故事创意、剧本编写、人物与场景规划、分镜设计、AI 视频生成及后期制作。')
+   ];
+   const responsibilities = borrowed
+    ? text('Concept & script · Character and scene design · Visual development · Storyboarding · AI image/video generation · Editing and sound','创意构思与剧本策划 · 角色及场景设计 · 视觉风格开发 · 分镜设计 · AI 图像与视频生成 · 剪辑及声音后期')
+    : text('Story concept & scriptwriting · Character and scene planning · Storyboarding · AI live-action generation · Continuity control · Editing and sound','故事创意与剧本编写 · 人物及场景规划 · 分镜脚本 · AI 真人影像生成 · 镜头连续性控制 · 剪辑及声音后期');
+   return {...project,name:title,title,summary,description,
+    facts:[[text('Format','类型'),borrowed?text('AI animated short','AI 动画短片'):text('AI live-action short drama','真人 AI 短剧')],
+     [text('Runtime','时长'),borrowed?'03:04':'04:19'],
+     [text('Role','参与方式'),text('Full production process','全流程参与')],
+     [text('Responsibilities','工作内容'),responsibilities]],
+    resources:[{href:videoUrl,label:text('Open film link · Baidu Netdisk','打开影片链接 · 百度网盘')},
+     {kind:'report-notice',label:text('Video access code: ytx1','提取码：ytx1')}],
+   };
+  }
   if (item.id === 'tuneshape') {
    const language=getLanguage();
    const repo=tuneshape.status==='ready'&&/^https:\/\/github\.com\/orocoa\/[A-Za-z0-9_.-]+$/.test(tuneshape.repository||'')?tuneshape.repository:null;

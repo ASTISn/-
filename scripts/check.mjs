@@ -67,7 +67,9 @@ for(const [index,row] of rows.entries()){
 }
 const home=await readFile(resolve(dist,'index.html'),'utf8');
 for(const id of ['fields','profile'])if([...home.matchAll(new RegExp('id="'+id+'"','g'))].length!==1)throw Error('Duplicate chapter');
-if(!home.includes("I'm 魏苏扬"))throw Error('Unexpected greeting');
+if(!home.includes("魏苏扬"))throw Error('Unexpected greeting');
+const greeting=await readFile(resolve(dist,'home/greeting.js'),'utf8');
+if(!greeting.includes("I'm 魏苏扬")||!greeting.includes("我是魏苏扬"))throw Error('Missing bilingual Wei Suyang greeting');
 for(const shell of ['project/index.html','project/about/index.html']) {
  const source=await readFile(resolve(dist,shell),'utf8');
  if(!source.includes('id="project-count">01 / '+rows.length+'<')||!source.includes('id="project-name">TuneShape<'))throw Error('Stale project loading shell: '+shell);

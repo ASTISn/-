@@ -24,13 +24,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure GitHub Pages
+      - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-      - name: Upload dist folder
+      - name: Build the site for this repository path
+        run: node scripts/build-demo.mjs --base=/-/ --site-url=https://astisn.github.io/
+
+      - name: Locate generated site files
+        id: build
+        shell: bash
+        run: |
+          site_dir="$(find output/releases -mindepth 2 -maxdepth 2 -type d -name site -print -quit)"
+          if [ -z "$site_dir" ]; then
+            echo "Generated site directory was not found."
+            exit 1
+          fi
+          echo "site_dir=$site_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ steps.build.outputs.site_dir }}
 
       - name: Deploy to GitHub Pages
         id: deployment

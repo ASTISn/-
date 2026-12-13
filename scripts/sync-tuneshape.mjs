@@ -23,12 +23,8 @@ const rows=await read('content/projects.json'),display=await read('content/displ
 const row=rows.find(p=>p.id==='tuneshape');Object.assign(row,{cover:tune.cover,width:tune.width,height:tune.height});
 for(const lang of ['en','zh'])Object.assign(display[lang].find(p=>p.id==='tuneshape'),{category:tune.category[lang],year:tune.year[lang],layoutReference:{title:'TuneShape',category:tune.category.en,year:tune.year.en}});
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let home=await readFile(resolve(dist,'index.html'),'utf8');
-home=home.replace(/(<a class="field" data-work="tuneshape"[\s\S]*?<p class="field-description">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+'<span class="field-copy-line">'+escape(tune.summary.en)+'</span>'+b);
-home=home.replace(/(<a class="field" data-work="tuneshape"[\s\S]*?<img )[^>]*(>)/,(_,a,b)=>a+'src="'+tune.cover+'" alt="" width="240" height="144" decoding="async"'+b);
-let fields=await readFile(resolve(dist,'fields/fields.js'),'utf8');
-fields=fields.replace(/(const chineseCopy = )([\s\S]*?)(;\n)/,(_,prefix,json,suffix)=>{const copy=JSON.parse(json);copy[0]={title:'TuneShape',lines:[tune.summary.zh]};return prefix+JSON.stringify(copy,null,2)+suffix;});
+// The homepage's curated AI-film cards are independent of the TuneShape catalog sync.
+// Update All Work metadata only; preserve the user's selected films and card copy.
 // All inputs are checked before the explicit edit. Builds never run this script.
 for(const [path,value] of [['content/projects.json',rows],['content/display.json',display],['content/tuneshape.json',{...tune,status:'ready'}]])await writeFile(resolve(dist,path),JSON.stringify(value,null,2)+'\n');
-await writeFile(resolve(dist,'index.html'),home);await writeFile(resolve(dist,'fields/fields.js'),fields);
 console.log('TuneShape synced locally. Regenerate the Chinese font, run checks and review the exact archive before publishing. No network or deployment was performed.');

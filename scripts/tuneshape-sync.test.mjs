@@ -24,10 +24,13 @@ test('the explicit TuneShape sync rejects incomplete inputs and makes a complete
  assert.match(stdout,/Ready for/);
  const config=JSON.parse(await readFile(resolve(fixture,'dist/content/tuneshape.json'),'utf8'));
  assert.equal(config.status,'ready');assert.equal(config.repository,input.repository);
- const html=await readFile(resolve(fixture,'dist/index.html'),'utf8');assert(html.includes(input.summary.en)&&html.includes('src="'+input.cover+'"'));
- const selectedSummary=html.match(/data-work="tuneshape"[\s\S]*?<p class="field-description">([\s\S]*?)<\/p>/)[1].replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
- assert.equal(selectedSummary,input.summary.en,'A sync replaces all authored summary lines without leaving stale copy');
- const fields=await readFile(resolve(fixture,'dist/fields/fields.js'),'utf8');assert(fields.includes(input.summary.zh));
+ const html=await readFile(resolve(fixture,'dist/index.html'),'utf8');
+ const selectedIds=[...html.matchAll(/class="field" data-work="([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(selectedIds,['aievent-web','design-01'],'TuneShape sync must preserve the two curated AI-film cards');
+ assert(!html.includes(input.summary.en),'TuneShape sync must not overwrite the homepage film introductions');
+ const fields=await readFile(resolve(fixture,'dist/fields/fields.js'),'utf8');
+ assert(fields.includes('"title": "《借影》"')&&fields.includes('"title": "《十秒真相》"'));
+ assert(!fields.includes(input.summary.zh),'TuneShape sync must not replace curated Chinese film copy');
  const catalog=JSON.parse(await readFile(resolve(fixture,'dist/content/projects.json'),'utf8'));assert.equal(catalog[0].cover,input.cover);
  assert.deepEqual(catalog.slice(1),JSON.parse(await readFile(resolve(root,'dist/content/projects.json'),'utf8')).slice(1));
  const liveOnly={...input,repository:null,website:'https://kai-nex.com/tuneshape/'};

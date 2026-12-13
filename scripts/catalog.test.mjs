@@ -53,7 +53,7 @@ test('reordering keeps covers and GitHub destinations attached to their projects
    if(config.repository){assert(tune.resources.some(r=>r.href===config.repository));assert(tune.resources.some(r=>r.href===config.repository+'#readme'));}
    else {assert(tune.resources.some(r=>r.href===githubProfile));assert(!tune.resources.some(r=>r.href?.includes('/TuneShape')));}
   }
-  assert(rows.filter(p=>!['tuneshape','ariadne','reprise','aix-origin','mac-setup'].includes(p.id)).every(p=>p.description[0].includes(lang==='en'?'placeholders':'占位')));
+  assert(rows.filter(p=>!['tuneshape','ariadne','reprise','aix-origin','mac-setup','aievent-web','design-01'].includes(p.id)).every(p=>p.description[0].includes(lang==='en'?'placeholders':'占位')));
  }
 });
 test('the unpublished TuneShape placeholder is explicitly blocked from release',async()=>{

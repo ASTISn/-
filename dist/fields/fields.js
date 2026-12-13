@@ -11,30 +11,20 @@ const englishCopy = [...fields.querySelectorAll('.field')].map(field => ({
 }));
 const chineseCopy = [
   {
-    "title": "TuneShape",
+    "title": "《借影》",
     "lines": [
-      "体验、调节并导出 UI 动效。"
+      "AI 动画短片",
+      "东方民俗与志怪美学。"
     ]
   },
   {
-    "title": "?",
+    "title": "《十秒真相》",
     "lines": [
-      "查看项目演示与页面交互。"
-    ]
-  },
-  {
-    "title": "倒带",
-    "lines": [
-      "查看与管理 Git 版本。"
-    ]
-  },
-  {
-    "title": "Mac设置推荐",
-    "lines": [
-      "中英双语 Mac 设置指南。"
+      "真人 AI 短剧",
+      "日常生活、数字线索与真相。"
     ]
   }
-];
+];;
 
 // Reuse the original title's staggered glyphs for every text element while
 // preserving authored copy lines and natural word wraps.

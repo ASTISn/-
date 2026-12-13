@@ -2,7 +2,8 @@
 const storageKey = 'orocoa-webdemo-language';
 const listeners = new Set();
 function savedLanguage() {
-  try { return sessionStorage.getItem(storageKey) === 'zh' ? 'zh' : 'en'; }
+  try { const stored = sessionStorage.getItem(storageKey);
+    return stored === 'en' ? 'en' : 'zh'; }
   catch { return 'en'; }
 }
 let language = savedLanguage();

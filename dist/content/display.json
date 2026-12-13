@@ -14,14 +14,14 @@
     },
     {
       "id": "aievent-web",
-      "title": "?",
-      "category": "PROJECT DEMO",
-      "year": "DEMO",
-      "carouselFit": "contain",
+      "title": "Borrowed Shadows",
+      "category": "AI ANIMATED SHORT",
+      "year": "2026",
+      "carouselFit": "cover",
       "layoutReference": {
-        "title": "?",
-        "category": "PROJECT DEMO",
-        "year": "DEMO"
+        "title": "Borrowed Shadows",
+        "category": "AI ANIMATED SHORT",
+        "year": "2026"
       }
     },
     {
@@ -74,14 +74,14 @@
     },
     {
       "id": "design-01",
-      "title": "Design Demo 01",
-      "category": "DESIGN DEMO",
-      "year": "DEMO",
+      "title": "Ten Seconds to the Truth",
+      "category": "AI LIVE-ACTION SHORT",
+      "year": "2026",
       "carouselFit": "cover",
       "layoutReference": {
-        "title": "Design Demo 01",
-        "category": "DESIGN DEMO",
-        "year": "DEMO"
+        "title": "Ten Seconds to the Truth",
+        "category": "AI LIVE-ACTION SHORT",
+        "year": "2026"
       }
     },
     {
@@ -244,14 +244,14 @@
     },
     {
       "id": "aievent-web",
-      "title": "?",
-      "category": "项目演示",
-      "year": "DEMO",
-      "carouselFit": "contain",
+      "title": "借影",
+      "category": "AI 动画短片",
+      "year": "2026",
+      "carouselFit": "cover",
       "layoutReference": {
-        "title": "?",
-        "category": "PROJECT DEMO",
-        "year": "DEMO"
+        "title": "Borrowed Shadows",
+        "category": "AI ANIMATED SHORT",
+        "year": "2026"
       }
     },
     {
@@ -304,14 +304,14 @@
     },
     {
       "id": "design-01",
-      "title": "设计演示 01",
-      "category": "设计示例",
-      "year": "DEMO",
+      "title": "十秒真相",
+      "category": "真人 AI 短剧",
+      "year": "2026",
       "carouselFit": "cover",
       "layoutReference": {
-        "title": "Design Demo 01",
-        "category": "DESIGN DEMO",
-        "year": "DEMO"
+        "title": "Ten Seconds to the Truth",
+        "category": "AI LIVE-ACTION SHORT",
+        "year": "2026"
       }
     },
     {

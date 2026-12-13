@@ -1,9 +1,9 @@
 import { bindTranslations, onLanguageChange, text } from '../assets/language.js';
 bindTranslations([
-  {selector: 'title', en: 'Wei Suyang — Visual Design Portfolio', zh: '魏苏扬 魏苏扬 — 视觉设计作品集'},
+  {selector: 'title', en: 'Wei Suyang — Visual Design Portfolio', zh: '魏苏扬 — 视觉设计作品集'},
   {selector: '.homepage', attribute: 'aria-label', en: 'Sean homepage', zh: '魏苏扬首页'},
   {selector: '.journey-skip', en: 'Skip to selected work', zh: '跳到精选项目'},
-  {selector: '.selected-work-label', en: 'Selected work', zh: '精选作品'},
+  {selector: '.selected-work-label', en: 'Selected work', zh: '精选内容'},
   {selector: '[data-work="aievent-web"] .field-title', en: 'Borrowed Shadows', zh: '《借影》'},
   {selector: '[data-work="aievent-web"] .field-description', en: '<span class="field-copy-line">AI animated short</span><span class="field-copy-line">Chinese folklore &amp; dark fantasy.</span>', zh: '<span class="field-copy-line">AI 动画短片</span><span class="field-copy-line">东方民俗与志怪美学。</span>'},
   {selector: '[data-work="aievent-web"]', attribute: 'aria-label', en: 'Borrowed Shadows — View project', zh: '《借影》— 查看作品'},

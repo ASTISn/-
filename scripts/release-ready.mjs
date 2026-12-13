@@ -24,9 +24,11 @@ export async function releaseReadiness() {
  try {await readFile(resolve(root,'dist','.'+tune.cover));}catch{missing.push('TuneShape: cover file is missing.');}
  const home=await readFile(resolve(root,'dist/index.html'),'utf8');
  const selected=[...home.matchAll(/class="field" data-work="([^"]+)"/g)].map(m=>m[1]);
- if(selected.join(',')!=='tuneshape,aievent-web,reprise,mac-setup')missing.push('Selected work: restore TuneShape / ? / Reprise / Mac Setup order.');
+ if(selected.join(',')!=='aievent-web,design-01')missing.push('Selected work: feature Borrowed Shadows and Ten Seconds to the Truth.');
  if(rows[0]?.id!=='tuneshape'||['en','zh'].some(language=>display[language]?.[0]?.id!=='tuneshape'))missing.push('All work: keep TuneShape first in both languages.');
- if(item&&!home.includes('src="'+tune.cover+'"'))missing.push('TuneShape: synchronize the selected-work cover.');
+ for(const id of ['aievent-web','design-01']) {
+  if(!home.includes('data-work="'+id+'"')||!home.includes('href="/project/about/?project='+id+'"'))missing.push('Selected work: keep the '+id+' project card and detail link together.');
+ }
  return {ready:missing.length===0,missing};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {

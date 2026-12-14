@@ -5,7 +5,7 @@ const greeting = document.querySelector('#greeting');
 const heading = document.querySelector('#heading');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const buttons = { en: document.querySelector('#lang-en'), zh: document.querySelector('#lang-zh') };
-const words = { en: ['Hello,', "I'm 魏苏扬"], zh: ['你好，', '我是魏苏扬'] };
+const words = { en: ['Hello,', "I'm Wei Suyang"], zh: ['你好，', '我是魏苏扬'] };
 const explore = document.querySelector('#explore-label');
 const exploreWords = { en: 'SCROLL TO EXPLORE', zh: '滚动向下探索' };
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>-_/[{}]=+*^?#|';

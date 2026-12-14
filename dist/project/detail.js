@@ -1,6 +1,12 @@
 import { updateMediaMarkup } from '../assets/media-preservation.js';
 import { detailURL, indexURL } from './navigation.js';
 import { text } from './language.js';
+import { jieyingScript } from '../assets/jieying-script.js';
+import { zhenxiangScript } from '../assets/zhenxiang-script.js';
+
+// Every work that ships a script registers it here; the detail page prints
+// whichever id the catalog row points at.
+const scripts = { jieying: jieyingScript, zhenxiang: zhenxiangScript };
 
 // Project details reuse the shared catalog and preserve its media and resources.
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -12,6 +18,7 @@ const icon = '<span class="vi-icon" data-icon="arrow-up-right" aria-hidden="true
 
 function resourceMarkup(resource) {
  if (resource.kind === 'report-notice') return '<button type="button" data-report-notice>' + escape(resource.label) + icon + '</button>';
+ if (resource.kind === 'film-player') return '<button type="button" data-play-film>' + escape(resource.label) + icon + '</button>';
  const href = safeURL(resource.href);
  return href ? '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + escape(resource.label) + icon + '</a>' : '';
 }
@@ -25,8 +32,54 @@ function figure(frame, index) {
   return `<figure class="work-media">${content}<figcaption><span>${number(index)}</span><span>${escape(frame.label)}</span>${frame.duration ? `<span class="work-duration">${escape(frame.duration)}</span>` : ''}</figcaption></figure>`;
 }
 
-function factsMarkup(facts) {
-  return facts.filter(([, value]) => value).map(([label, value]) => `<div class="work-fact"><dt>${escape(label)}</dt><dd>${escape(value).replaceAll('\n', '<br>')}</dd></div>`).join('');
+// The finished film plays in place, above the stills, in the same figure
+// rhythm as the images so the column keeps one reading pace.
+function filmMarkup(film, project) {
+  const src = safeURL(film.src);
+  if (!src) return '';
+  const poster = safeURL(film.poster);
+  const fallback = text('Your browser cannot play this video.', '当前浏览器无法播放这段视频。');
+  return '<figure class="work-media work-film" id="work-film"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="' + escape(project.title) + ' — ' + text('full film', '正片') + '"' + (poster ? ' poster="' + poster + '"' : '') + '><source src="' + src + '" type="video/mp4">' + fallback + '</video><figcaption><span>01</span><span>' + text('The film · full version', '正片 · 完整版') + '</span>' + (film.duration ? '<span class="work-duration">' + escape(film.duration) + '</span>' : '') + '</figcaption></figure>';
+}
+
+function sceneLines(lines) {
+  if (!Array.isArray(lines) || !lines.length) return '';
+  return '<ul class="script-lines">' + lines.map(line => '<li><span class="script-who">' + escape(text(line.who.en, line.who.zh)) + '</span><span class="script-say">' + escape(text(line.say.en, line.say.zh)) + '</span></li>').join('') + '</ul>';
+}
+
+function sceneRows(scene) {
+  const rows = [];
+  const row = (label, body) => body ? '<p class="script-row"><b>' + label + '</b><span>' + escape(body) + '</span></p>' : '';
+  rows.push(row(text('Image', '画面'), text(scene.image.en, scene.image.zh)));
+  rows.push(row(text('Action', '动作'), [scene.action, scene.action2, scene.action3, scene.action4].filter(Boolean).map(item => text(item.en, item.zh)).join(' ')));
+  rows.push(sceneLines(scene.lines));
+  rows.push(row(text('Flashback', '闪回'), scene.flashback ? text(scene.flashback.en, scene.flashback.zh) : ''));
+  rows.push(sceneLines(scene.lines2));
+  rows.push(sceneLines(scene.lines3));
+  rows.push(row(text('Cut', '转场'), scene.cut ? text(scene.cut.en, scene.cut.zh) : ''));
+  return rows.filter(Boolean).join('');
+}
+
+function scriptMarkup(script) {
+  if (!script) return '';
+  const characters = (script.characters || []).map(person => '<div class="script-character"><dt>' + escape(text(person.name.en, person.name.zh)) + '</dt><dd>' + escape(text(person.role.en, person.role.zh)) + '</dd></div>').join('');
+  const acts = Object.fromEntries((script.acts || []).map(act => [act.key, act]));
+  let openAct = null;
+  const scenes = (script.scenes || []).map(scene => {
+    const card = scene.card ? '<p class="script-card">' + escape(text(scene.card.en, scene.card.zh)) + '</p>' : '';
+    const timing = [scene.time, scene.beat ? text(scene.beat.en, scene.beat.zh) : ''].filter(Boolean).map(escape).join(' · ');
+    let heading = '';
+    if (scene.act && !!acts[scene.act] && scene.act !== openAct) {
+      openAct = scene.act;
+      const act = acts[scene.act];
+      heading = '<h3 class="script-act"><span>' + escape(text(act.label.en, act.label.zh)) + '</span><span class="script-act-time">' + escape(act.time) + '</span></h3>';
+    }
+    return heading + '<article class="script-scene"><div class="script-scene-head"><span class="script-no">' + escape(text(scene.no.en, scene.no.zh)) + '</span><h3>' + escape(text(scene.name.en, scene.name.zh)) + '</h3>' + (timing ? '<span class="script-time">' + timing + '</span>' : '') + '</div><div class="script-scene-body">' + sceneRows(scene) + card + '</div></article>';
+  }).join('');
+  return '<section class="work-script" aria-labelledby="script-title"><header class="script-header"><p class="script-kicker">' + text('Shooting script', '文字剧本') + '</p><h2 id="script-title">' + escape(text(script.title.en, script.title.zh)) + '</h2><p class="script-meta">' + escape(text(script.meta.en, script.meta.zh)) + '</p><p class="script-theme"><b>' + text('Theme', '主题') + '</b>' + escape(text(script.theme.en, script.theme.zh)) + '</p><p class="script-synopsis">' + escape(text(script.synopsis.en, script.synopsis.zh)) + '</p></header><dl class="script-characters">' + characters + '</dl><div class="script-scenes">' + scenes + '</div><div class="script-notes"><h3>' + text('Visual language', '视听风格') + '</h3><p>' + escape(text(script.style.en, script.style.zh)) + '</p></div></section>';
+}
+
+function factsMarkup(facts) {  return facts.filter(([, value]) => value).map(([label, value]) => `<div class="work-fact"><dt>${escape(label)}</dt><dd>${escape(value).replaceAll('\n', '<br>')}</dd></div>`).join('');
 }
 
 function factColumns(facts) {
@@ -112,6 +165,22 @@ document.fonts.ready.then(scheduleLayout);
 
 let viewer;
 let zoomOrigin;
+// “Watch the film” scrolls to the player and starts it, so the button works
+// before the video has been scrolled into view.
+let filmBound = false;
+function bindFilm(root) {
+  if (filmBound) return;
+  filmBound = true;
+  root.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-play-film]');
+    if (!trigger) return;
+    const video = root.querySelector('.work-film video');
+    if (!video) return;
+    event.preventDefault();
+    video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    video.play().catch(() => {});
+  });
+}
 function ensureViewer(root) {
   if (!viewer) {
     viewer = document.createElement('dialog');
@@ -166,7 +235,8 @@ export function renderProjectDetail({ project, index = 0, projects = [], preserv
   const root = document.querySelector('#project-details');
   const summary = project.summary;
   const category = project.category;
-  const frames = [project.cover].map(src => ({
+  const gallery = Array.isArray(project.gallery) && project.gallery.length ? project.gallery : [project.cover];
+  const frames = gallery.map(src => ({
     ...(project.media[src] || {}), src, label: project.media[src]?.note || project.title,
     monochrome: false,
   }));
@@ -175,13 +245,17 @@ export function renderProjectDetail({ project, index = 0, projects = [], preserv
   updateMediaMarkup(root, `<div class="work-layout">
     <div class="work-left">
       <header class="work-heading"><h1 id="detail-title" tabindex="-1">${escape(project.title)}</h1>${summary ? `<p class="work-summary">${escape(summary)}</p>` : ''}<div class="work-kicker"><span>${escape(category)}</span>${project.year ? `<span>${escape(project.year)}</span>` : ''}</div></header>
-      <div class="work-gallery" aria-label="${text('Project cover', '项目封面')}">${frames.map((frame, mediaIndex) => `${figure(frame, mediaIndex)}`).join('')}
+      <div class="work-gallery" aria-label="${text('Project cover', '项目封面')}">${project.film ? filmMarkup(project.film, project) : ''}${frames.map((frame, mediaIndex) => `${figure(frame, mediaIndex + (project.film ? 1 : 0))}`).join('')}
         <nav class="work-next" aria-label="${text('More projects', '更多项目')}"><a href="${indexURL(project.id)}" data-surface="project">${text('All work', '全部作品')}</a>${next ? `<a href="${detailURL(next.id)}" data-next-project>${text('Next project', '下一个项目')} — ${escape(next.title)}</a>` : ''}</nav>
       </div>
     </div>
     <aside class="work-information" aria-label="${text('About this project', '关于这个项目')}"><div class="work-description">${descriptionMarkup(project)}</div>${factColumns(facts)}<nav class="work-resources" aria-label="${text('Project resources', '项目资料')}">${(project.resources || []).map(resourceMarkup).join('')}</nav></aside>
-  </div>`, preserveMedia);
+  </div>` + scriptMarkup(project.script ? scripts[project.script] : null), preserveMedia);
+  // A printed script runs under the gallery, so the information column keeps
+  // its place in the document instead of floating over the script.
+  if (root.querySelector('.work-script')) root.querySelector('.work-layout')?.setAttribute('data-static-panel', '');
   ensureViewer(root);
+  bindFilm(root);
   resizeObserver?.disconnect();
   resizeObserver = new ResizeObserver(scheduleLayout);
   resizeObserver.observe(root.querySelector('.work-heading'));

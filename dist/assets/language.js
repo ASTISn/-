@@ -1,10 +1,9 @@
 // One language preference is shared by the homepage and every local route.
-const storageKey = 'orocoa-webdemo-language';
+const storageKey = 'wei-suyang-portfolio-language';
 const listeners = new Set();
 function savedLanguage() {
-  try { const stored = sessionStorage.getItem(storageKey);
-    return stored === 'en' ? 'en' : 'zh'; }
-  catch { return 'en'; }
+  try { return sessionStorage.getItem(storageKey) === 'en' ? 'en' : 'zh'; }
+  catch { return 'zh'; }
 }
 let language = savedLanguage();
 function updateDocument() {

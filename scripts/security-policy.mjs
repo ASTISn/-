@@ -1,6 +1,6 @@
 export const contentSecurityPolicy=[
  "default-src 'none'","script-src 'self'","script-src-attr 'none'","style-src 'self' 'unsafe-inline'",
- "img-src 'self' data: blob:","font-src 'self' data:","connect-src 'self'","media-src 'none'",
+ "img-src 'self' data: blob:","font-src 'self' data:","connect-src 'self'","media-src 'self'",
  "object-src 'none'","base-uri 'none'","form-action 'none'","frame-src 'none'","frame-ancestors 'none'","worker-src 'none'",
 ].join('; ');
 export const securityHeaders=Object.freeze({

@@ -18,8 +18,8 @@
     .loader-error[hidden]{display:none}
   </style>
   <script src="/assets/boot.js"></script>
-  <meta name="theme-color" content="#000000"><meta name="description" content="orocoaweb, also known as orocoa_web: an open-source portfolio website template by orocoa, with Three.js point-cloud motion, a project gallery and English / Chinese content.">
-  <title>orocoaweb (orocoa_web) — Open-source interactive portfolio</title><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-orocoa-20260929.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-orocoa-20260929.png">
+  <meta name="theme-color" content="#000000"><meta name="description" content="魏苏扬的 AI 短剧作品集：八部东方题材短片，含已完成作品《借影》《十秒真相》，从剧本、分镜到生成与剪辑。AI short drama portfolio by Wei Suyang — seven shorts, including the finished film Borrowed Shadow, from script and storyboard to generation and edit.">
+  <title>魏苏扬 — AI 短剧作品集 | AI Short Drama Portfolio</title><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-orocoa-20260929.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-orocoa-20260929.png">
   <link rel="stylesheet" href="/home/style.css"><link rel="stylesheet" href="/assets/journey.css"><link rel="stylesheet" href="/fields/fields.css"><link rel="stylesheet" href="/assets/catalog/vendor/lenis.css"><link rel="stylesheet" href="/profile/profile.css">
   <link rel="stylesheet" href="/home/intro.css">
   <link rel="stylesheet" href="/transition/integrated.css">
@@ -29,28 +29,28 @@
   <!-- Public project identity and canonical search / sharing metadata. -->
   <link rel="canonical" href="https://webdemo.kai-nex.com/" data-site-root="https://webdemo.kai-nex.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="author" content="orocoa">
-  <meta property="og:site_name" content="orocoaweb">
+  <meta name="author" content="魏苏扬">
+  <meta property="og:site_name" content="魏苏扬 · AI 短剧作品集">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="orocoaweb (orocoa_web) — Open-source interactive portfolio">
-  <meta property="og:description" content="orocoaweb, also known as orocoa_web: an open-source portfolio website template by orocoa, with Three.js point-cloud motion, a project gallery and English / Chinese content.">
+  <meta property="og:title" content="魏苏扬 — AI 短剧作品集 | AI Short Drama Portfolio">
+  <meta property="og:description" content="魏苏扬的 AI 短剧作品集：八部东方题材短片，含已完成作品《借影》《十秒真相》，从剧本、分镜到生成与剪辑。AI short drama portfolio by Wei Suyang — seven shorts, including the finished film Borrowed Shadow, from script and storyboard to generation and edit.">
   <meta property="og:url" content="https://webdemo.kai-nex.com/">
-  <meta property="og:image" content="https://raw.githubusercontent.com/orocoa/orocoa_web/main/docs/preview-home.png">
-  <meta property="og:image:alt" content="orocoaweb open-source website: computer point cloud and orocoa greeting">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://webdemo.kai-nex.com/media/project-07.webp">
+  <meta property="og:image:alt" content="魏苏扬 AI 短剧作品集：点云开场与八部短片封面">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="orocoaweb (orocoa_web) — Open-source interactive portfolio">
-  <meta name="twitter:description" content="orocoaweb, also known as orocoa_web: an open-source portfolio website template by orocoa, with Three.js point-cloud motion, a project gallery and English / Chinese content.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/orocoa/orocoa_web/main/docs/preview-home.png">
-  <meta name="twitter:image:alt" content="orocoaweb interactive portfolio template">
+  <meta name="twitter:title" content="魏苏扬 — AI 短剧作品集 | AI Short Drama Portfolio">
+  <meta name="twitter:description" content="八部东方题材短片，含已完成作品《借影》《十秒真相》，从剧本、分镜到生成与剪辑。">
+  <meta name="twitter:image" content="https://webdemo.kai-nex.com/media/project-07.webp">
+  <meta name="twitter:image:alt" content="魏苏扬 AI 短剧作品集">
 </head>
 <body>
   <div itemscope itemtype="https://schema.org/WebSite">
-    <meta itemprop="name" content="orocoaweb">
-    <meta itemprop="alternateName" content="orocoa_web">
+    <meta itemprop="name" content="魏苏扬">
+    <meta itemprop="alternateName" content="Wei Suyang">
     <link itemprop="url" href="https://webdemo.kai-nex.com/">
-    <link itemprop="sameAs" href="https://github.com/orocoa/orocoa_web">
+    <link itemprop="sameAs" href="https://github.com/">
   </div>
   <div id="home-loader" role="progressbar" aria-label="Loading homepage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="loader-number" aria-hidden="true">00</span>
@@ -61,31 +61,41 @@
   <div id="journey">
     <div class="journey-viewport">
       <div class="journey-track">
-        <section class="homepage" aria-label="魏苏扬首页">
+        <section class="homepage" aria-label="魏苏扬 首页">
           <div id="stage" aria-label="A slowly rotating computer point-cloud demo">
             <canvas id="cloud" role="img" aria-label="Computer point cloud. Nearby points scatter only while the pointer moves, then return when it stops."></canvas>
             <p id="status" role="status">Loading…</p>
           </div>
-          <div id="greeting" class="greeting" data-language="zh">
+          <div id="greeting" class="greeting" data-language="en">
             <h1 id="heading"><span class="hello">你好，</span><span class="name">我是魏苏扬</span></h1>
           </div>
-          <nav class="languages" aria-label="Language"><button id="lang-en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><span class="language-divider" aria-hidden="true"></span><button id="lang-zh" type="button" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button></nav>
+          <nav class="languages" aria-label="Language"><button id="lang-en" type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><span class="language-divider" aria-hidden="true"></span><button id="lang-zh" type="button" lang="zh-CN" aria-label="中文" aria-pressed="false">中</button></nav>
           <p class="enter-fields"><span id="explore-label">SCROLL TO EXPLORE</span></p>
         </section>
-        <section id="fields" class="fields selected-work" lang="zh-CN" aria-labelledby="fields-title" inert>
+        <section id="fields" class="fields selected-work" lang="en" aria-labelledby="fields-title" inert>
           <div class="fields-layout">
-          <header class="fields-header"><h2 id="fields-title" aria-label="Form follows the question."><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="0">F</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="1">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="2">r</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="3">m</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="4">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="5">f</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="6">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="7">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="8">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="9">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="10">w</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="11">s</span></span></span><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="12">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="13">h</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="14">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="15">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="16">q</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="17">u</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="18">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="19">s</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="20">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="21">i</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="22">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="23">n</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="24">.</span></span></span></h2></header>
-          <p class="selected-work-label">精选内容</p>
-          <nav class="field-grid" aria-label="精选内容">
-            <a class="field" data-work="aievent-web" href="/project/about/?project=aievent-web" aria-label="《借影》— 查看作品">
+          <header class="fields-header"><h2 id="fields-title" aria-label="故事，从一帧开始。"><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="0">F</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="1">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="2">r</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="3">m</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="4">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="5">f</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="6">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="7">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="8">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="9">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="10">w</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="11">s</span></span></span><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="12">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="13">h</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="14">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="15">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="16">q</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="17">u</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="18">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="19">s</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="20">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="21">i</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="22">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="23">n</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="24">.</span></span></span></h2></header>
+          <p class="selected-work-label">Selected work</p>
+          <nav class="field-grid" aria-label="Selected work">
+            <a class="field" data-work="jieying" href="/project/about/?project=jieying" aria-label="Borrowed Shadow — View project">
               <span class="field-number" aria-hidden="true">01</span>
-              <div class="field-content"><h3 class="field-title">《借影》</h3><p class="field-description"><span class="field-copy-line">AI 动画短片</span><span class="field-copy-line">东方民俗与志怪美学。</span></p></div>
-              <div class="field-image"><img src="/media/project-03-selected-red-20261018.webp" srcset="/media/project-03-selected-red-20261018-small.webp 768w, /media/project-03-selected-red-20261018.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+              <div class="field-content"><h3 class="field-title">Borrowed Shadow</h3><p class="field-description"><span class="field-copy-line">Every shadow in the village</span><span class="field-copy-line">is kept in one old lamp.</span></p></div>
+              <div class="field-image"><img src="/media/project-07.webp" srcset="/media/project-07-small.webp 768w, /media/project-07.webp 1600w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
             </a>
-            <a class="field" data-work="design-01" href="/project/about/?project=design-01" aria-label="《十秒真相》— 查看作品">
+            <a class="field" data-work="zhenxiang" href="/project/about/?project=zhenxiang" aria-label="Ten Seconds of Truth — View project">
               <span class="field-number" aria-hidden="true">02</span>
-              <div class="field-content"><h3 class="field-title">《十秒真相》</h3><p class="field-description"><span class="field-copy-line">真人 AI 短剧</span><span class="field-copy-line">日常生活、数字线索与真相。</span></p></div>
-              <div class="field-image"><img src="/media/project-02-selected-green-20261018.webp" srcset="/media/project-02-selected-green-20261018-small.webp 768w, /media/project-02-selected-green-20261018.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+              <div class="field-content"><h3 class="field-title">Ten Seconds of Truth</h3><p class="field-description"><span class="field-copy-line">Ten seconds convicted him.</span><span class="field-copy-line">The full clip ran 2:37.</span></p></div>
+              <div class="field-image"><img src="/media/project-08.webp" srcset="/media/project-08-small.webp 768w, /media/project-08.webp 1600w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+            <a class="field" data-work="zhulong" href="/project/about/?project=zhulong" aria-label="Zhulong — View project">
+              <span class="field-number" aria-hidden="true">03</span>
+              <div class="field-content"><h3 class="field-title">Zhulong</h3><p class="field-description"><span class="field-copy-line">A bronze dragon swallows</span><span class="field-copy-line">the sun above the clouds.</span></p></div>
+              <div class="field-image"><img src="/media/project-01.webp" srcset="/media/project-01-small.webp 768w, /media/project-01.webp 1600w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+            <a class="field" data-work="piying" href="/project/about/?project=piying" aria-label="Shadow Play — View project">
+              <span class="field-number" aria-hidden="true">04</span>
+              <div class="field-content"><h3 class="field-title">Shadow Play</h3><p class="field-description"><span class="field-copy-line">A shadow puppet walks</span><span class="field-copy-line">into the palace at night.</span></p></div>
+              <div class="field-image"><img src="/media/project-02.webp" srcset="/media/project-02-small.webp 768w, /media/project-02.webp 1600w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
             </a>
           </nav>
           <a class="all-work" href="/project/" aria-label="All work"><span class="all-work-label">All work</span><span class="vi-icon" data-icon="arrow-up-right" aria-hidden="true"></span></a>
@@ -101,7 +111,7 @@
       <canvas id="scene" aria-hidden="true"></canvas>
     </div>
   </section>
-  <section id="profile" class="profile-scene" aria-label="About orocoa" tabindex="-1">
+  <section id="profile" class="profile-scene" aria-label="About Wei Suyang" tabindex="-1">
     <div class="profile-stage">
       <div class="profile-opening" aria-hidden="true"></div>
       <div class="profile-dots" aria-hidden="true"><i class="profile-dot"></i><i class="profile-dot"></i><i class="profile-dot"></i></div>
@@ -110,55 +120,54 @@
           <h2 class="profile-heading" id="connect-title"><span class="profile-heading-label">CONNECT</span></h2>
           <div class="profile-details">
             <ul class="profile-links">
-              <li><a href="https://github.com/orocoa/orocoa_web" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="https://github.com/orocoa/TuneShape" target="_blank" rel="noopener noreferrer">TuneShape</a></li>
-              <li><a href="https://github.com/orocoa/Ariadne" target="_blank" rel="noopener noreferrer">Ariadne</a></li>
-              <li><a href="https://github.com/orocoa/Reprise" target="_blank" rel="noopener noreferrer">Reprise</a></li>
-              <li><a href="https://kai-nex.com/" target="_blank" rel="noopener noreferrer">Website</a></li>
-              <li><button id="open-wechat" type="button" aria-haspopup="dialog" aria-controls="wechat-dialog">GitHub projects</button></li>
+              <li><span>Douyin</span></li>
+              <li><span>Xiaohongshu</span></li>
+              <li><span>MiiShi</span></li>
+              <li><span>Email</span></li>
+              <li><button id="open-wechat" type="button" aria-haspopup="dialog" aria-controls="wechat-dialog">All films</button></li>
             </ul>
-            <p class="profile-timezone">Explore the public projects.<br>If you find one useful,<br>a Star is always welcome.</p>
+            <p class="profile-timezone">Eight short dramas, one at a time.<br>Script, board, generation, edit —<br>all by myself.</p>
           </div>
         </section>
         <section class="profile-column profile-column--background" aria-labelledby="background-title">
           <h2 class="profile-heading" id="background-title"><span class="profile-heading-label">BACKGROUND</span></h2>
           <div class="profile-details">
-            <p class="profile-name">orocoa</p>
-            <p class="profile-role">Interactive website demo</p>
-            <p class="profile-year"><a class="profile-school-link" href="https://github.com/orocoa/orocoa_web" target="_blank" rel="noopener noreferrer">orocoaweb · orocoa_web</a></p>
+            <p class="profile-name">魏苏扬</p>
+            <p class="profile-role">AI short drama director · visual design</p>
+            <p class="profile-year"><span class="profile-school-link">Digital Media Art · BA</span></p>
             <p class="profile-location"><span class="profile-country">UTC+8: </span><time id="beijing-time" class="profile-clock" aria-label="Current time in Beijing">UTC+8</time></p>
             <div class="profile-education">
-              <p>A place for sample content<span>Replace it with your own story.</span></p>
-              <p>Explore the interaction<span>Find the real projects on GitHub.</span></p>
+              <p>From one line to a finished film<span>Script · board · generation · edit · sound</span></p>
+              <p>Eastern themes, handmade textures<span>Shadow puppetry, clay, ink and myth</span></p>
             </div>
           </div>
         </section>
         <section class="profile-column profile-column--recognition" aria-labelledby="recognition-title">
-          <h2 class="profile-heading" id="recognition-title"><span class="profile-heading-label">OPEN SOURCE</span></h2>
+          <h2 class="profile-heading" id="recognition-title"><span class="profile-heading-label">DIRECTIONS</span></h2>
           <div class="profile-details">
             <ul class="profile-awards">
-              <li data-recommendation="TuneShape"><a href="https://github.com/orocoa/TuneShape" target="_blank" rel="noopener noreferrer"><strong>TuneShape</strong><span>Explore, tune and export UI motion.</span></a></li>
-              <li data-recommendation="Ariadne"><a href="https://github.com/orocoa/Ariadne" target="_blank" rel="noopener noreferrer"><strong>Ariadne</strong><span>A workspace for job applications.</span></a></li>
-              <li data-recommendation="Reprise"><a href="https://github.com/orocoa/Reprise" target="_blank" rel="noopener noreferrer"><strong>Reprise</strong><span>Explore and manage Git versions.</span></a></li>
-              <li data-recommendation="Mac Setup"><a href="https://github.com/orocoa/macbook-setup-recommendations" target="_blank" rel="noopener noreferrer"><strong>Mac Setup</strong><span>A bilingual guide to Mac settings.</span></a></li>
-              <li data-recommendation="More projects"><a href="https://github.com/orocoa" target="_blank" rel="noopener noreferrer"><strong>More projects</strong></a></li>
+              <li><strong>Eastern mythology</strong><span>Zhulong · Guixu</span></li>
+              <li><strong>Folk art and craft</strong><span>Shadow Play · Clay Figures</span></li>
+              <li><strong>Tang mystery</strong><span>Snow Over Chang'an</span></li>
+              <li><strong>Ink and family</strong><span>The Kite</span></li>
+              <li><strong>Method</strong><span>Storyboard first, then generate</span></li>
             </ul>
           </div>
         </section>
       </div>
-      <div class="profile-statements" aria-label="About this demo">
-        <p class="profile-statement"><strong>An interactive portfolio is a space for ideas to take shape.</strong> Explore a collection of projects through motion, images and small details. This open-source demo is a starting point for a story of your own.</p>
-        <p class="profile-statement"><strong>Start with what you want to share, then make the experience your own.</strong> Replace the sample words, add your projects and choose the images that tell their stories. The layout, transitions and interactions are here to help you find a way through.</p>
-        <p class="profile-statement"><strong>Every project can be the beginning of another conversation.</strong> Follow the links to GitHub, read the README and try an idea for yourself. Adapt what helps, and share what you make. If a project is useful to you, a Star is welcome. <strong>What&nbsp;will&nbsp;you&nbsp;build?</strong></p>
+      <div class="profile-statements" aria-label="About my work">
+        <p class="profile-statement"><strong>A short film usually starts with one sentence.</strong> Then comes the script, the board, the character sheet, the generation, the edit and the sound. Eight of them were carried from that sentence to a finished cut on my own; what this page keeps is their covers, stills and a single page of notes.</p>
+        <p class="profile-statement"><strong>I like things that still show the hand.</strong> The carving knife of a shadow puppet, fingerprints in clay, the grain of rice paper — a model can produce an image, but someone has to guard the texture. So every film fixes its palette and material first, and lets the model work inside that boundary.</p>
+        <p class="profile-statement"><strong>If you also make AI short films, I would like to trade notes.</strong> Story structure, shot-to-shot continuity, keeping a character consistent across cuts — or just which other figures in the Classic of Mountains and Seas deserve a film. <strong>What&nbsp;do&nbsp;we&nbsp;shoot&nbsp;next?</strong></p>
       </div>
     </div>
   </section>
   </main>
   <dialog class="wechat-dialog" id="wechat-dialog" aria-labelledby="wechat-title" data-lenis-prevent>
-    <div class="wechat-dialog-header"><h2 id="wechat-title">GitHub projects</h2><button class="wechat-close vi-icon-control" type="button" aria-label="Close GitHub projects" autofocus><span class="vi-icon" data-icon="close" aria-hidden="true"></span></button></div>
-    <ul class="profile-repositories"><li><a href="https://github.com/orocoa/TuneShape" target="_blank" rel="noopener noreferrer">TuneShape ↗</a></li><li><a href="https://github.com/orocoa/Ariadne" target="_blank" rel="noopener noreferrer">Ariadne ↗</a></li><li><a href="https://github.com/orocoa/Reprise" target="_blank" rel="noopener noreferrer">Reprise ↗</a></li><li><a href="https://github.com/orocoa/Spark" target="_blank" rel="noopener noreferrer">Spark ↗</a></li><li><a href="https://github.com/orocoa/macbook-setup-recommendations" target="_blank" rel="noopener noreferrer">Mac Setup ↗</a></li></ul>
-    <p class="wechat-handle">Found something useful? A Star is welcome.</p>
+    <div class="wechat-dialog-header"><h2 id="wechat-title">全部作品</h2><button class="wechat-close vi-icon-control" type="button" aria-label="关闭全部作品" autofocus><span class="vi-icon" data-icon="close" aria-hidden="true"></span></button></div>
+    <ul class="profile-repositories"><li><a href="/project/about/?project=zhulong">烛龙 · 2026 ↗</a></li><li><a href="/project/about/?project=piying">皮影·夜行 · 2026 ↗</a></li><li><a href="/project/about/?project=nisu">泥塑录 · 2026 ↗</a></li><li><a href="/project/about/?project=changan">长安雪夜 · 2025 ↗</a></li><li><a href="/project/about/?project=zhiyuan">纸鸢 · 2025 ↗</a></li><li><a href="/project/about/?project=guixu">归墟 · 2025 ↗</a></li></ul>
+    <p class="wechat-handle">八部短片，都在这里。</p>
   </dialog>
-  <noscript><p>Browse the <a href="/project/">project index</a> or <a href="https://github.com/orocoa">GitHub</a>.</p></noscript>
+  <noscript><p>浏览 <a href="/project/">全部作品</a>。</p></noscript>
 </body>
 </html>

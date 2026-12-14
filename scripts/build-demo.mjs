@@ -7,7 +7,7 @@ const projectRoot=resolve(import.meta.dirname,'..');
 const sourceRoot=resolve(projectRoot,'dist');
 const hash=data=>createHash('sha256').update(data).digest('hex');
 export function validateBase(base) {
- if(base!=='/'&&base!=='/-/'&&!/^\/[a-z][a-z0-9-]*\/$/.test(base))throw Error('Base must be /, /-/ for this repository name, or one lowercase directory such as /webdemo/');
+ if(base!=='/'&&!/^\/[a-z0-9-]+\/$/.test(base))throw Error('Base must be / or one lowercase directory such as /webdemo/');
  return base;
 }
 export function validateSiteOrigin(value) {
@@ -36,7 +36,7 @@ async function sources() {
    if(item.isDirectory())await walk(path);
    else {
     const name=relative(sourceRoot,path).replaceAll('\\','/');
-    const allowed=['.html','.js','.css','.json','.svg','.webp','.png','.woff2','.bin'];
+    const allowed=['.html','.js','.css','.json','.svg','.webp','.png','.woff2','.bin','.mp4','.docx'];
     if(['robots.txt','sitemap.xml'].includes(name)){files.push({path:name,bytes:await readFile(path)});continue;}
     if(name.split('/').some(part=>part.startsWith('.'))||!allowed.includes(extname(name)))throw Error('Unapproved public file: '+name);
     if(extname(name)==='.bin'&&!['home/assets/pc-final10.points.bin','transition/assets/refined-devices.bin'].includes(name))throw Error('Unapproved binary asset');

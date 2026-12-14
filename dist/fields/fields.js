@@ -11,20 +11,34 @@ const englishCopy = [...fields.querySelectorAll('.field')].map(field => ({
 }));
 const chineseCopy = [
   {
-    "title": "《借影》",
+    "title": "借影",
     "lines": [
-      "AI 动画短片",
-      "东方民俗与志怪美学。"
+      "影子被收进一盏旧灯，",
+      "忘了，就当没发生过。"
     ]
   },
   {
-    "title": "《十秒真相》",
+    "title": "十秒真相",
     "lines": [
-      "真人 AI 短剧",
-      "日常生活、数字线索与真相。"
+      "十秒里他是个冷漠的人，",
+      "第十二秒他回了头。"
+    ]
+  },
+  {
+    "title": "烛龙",
+    "lines": [
+      "青铜烛龙吞日，",
+      "山海尽头有人撑伞。"
+    ]
+  },
+  {
+    "title": "皮影·夜行",
+    "lines": [
+      "牛皮影偶夜行，",
+      "光落处即是刀锋。"
     ]
   }
-];;
+];
 
 // Reuse the original title's staggered glyphs for every text element while
 // preserving authored copy lines and natural word wraps.
@@ -114,7 +128,7 @@ onLanguageChange(language => {
   resetFieldPreviews();
   fields.lang = language === 'zh' ? 'zh-CN' : 'en';
   const prompt = fields.querySelector('#fields-title');
-  const promptLines = language === 'zh' ? ['形式，', '从问题中生长。'] : ['Form follows', 'the question.'];
+  const promptLines = language === 'zh' ? ['故事，', '从一帧开始。'] : ['Every story', 'starts with a frame.'];
   prompt.setAttribute('aria-label', promptLines.join(language === 'zh' ? '' : ' '));
   prompt.replaceChildren(...promptLines.map(copy => {
     const line = document.createElement('span');

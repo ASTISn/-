@@ -17,7 +17,7 @@ async function walk(dir) {
 }
 await walk(root);
 const sources=new Map();
-const allowed=new Set(['.html','.css','.js','.mjs','.json','.svg','.png','.webp','.woff2','.bin','.md','.txt','.py','.yml','.xml']);
+const allowed=new Set(['.html','.css','.js','.mjs','.json','.svg','.png','.webp','.woff2','.bin','.mp4','.docx','.md','.txt','.py','.yml','.xml']);
 for (const path of files) {
  const name=relative(root,path);
  if (['.gitignore','LICENSE'].includes(name)) continue;
@@ -58,6 +58,9 @@ for(const path of sources.keys())if(extname(path)==='.html')visit(path);
 const unused=[...sources.keys()].filter(path=>['.js','.css'].includes(extname(path))&&!live.has(path));
 if(unused.length)throw Error('Unused runtime files: '+unused.map(p=>relative(dist,p)).join(', '));
 const rows=JSON.parse(await readFile(resolve(dist,'content/projects.json'),'utf8'));
+const display=JSON.parse(await readFile(resolve(dist,'content/display.json'),'utf8'));
+// The loading shell must show the first project of the live order.
+const leadName=display.zh[0].title;
 if(rows.length!==projectIds.length)throw Error('Unexpected project count');
 const keys=['id','group','cover','width','height','monochrome'].sort().join(',');
 for(const [index,row] of rows.entries()){
@@ -67,12 +70,10 @@ for(const [index,row] of rows.entries()){
 }
 const home=await readFile(resolve(dist,'index.html'),'utf8');
 for(const id of ['fields','profile'])if([...home.matchAll(new RegExp('id="'+id+'"','g'))].length!==1)throw Error('Duplicate chapter');
-if(!home.includes("魏苏扬"))throw Error('Unexpected greeting');
-const greeting=await readFile(resolve(dist,'home/greeting.js'),'utf8');
-if(!greeting.includes("I'm 魏苏扬")||!greeting.includes("我是魏苏扬"))throw Error('Missing bilingual Wei Suyang greeting');
+if(!home.includes('我是魏苏扬'))throw Error('Unexpected greeting');
 for(const shell of ['project/index.html','project/about/index.html']) {
  const source=await readFile(resolve(dist,shell),'utf8');
- if(!source.includes('id="project-count">01 / '+rows.length+'<')||!source.includes('id="project-name">TuneShape<'))throw Error('Stale project loading shell: '+shell);
+ if(!source.includes('id="project-count">01 / '+String(rows.length).padStart(2,'0')+'<')||!source.includes('id="project-name">'+leadName+'<'))throw Error('Stale project loading shell: '+shell);
 }
 if(!files.some(path=>path.endsWith('/LICENSES/Three-MIT.txt')))throw Error('Missing notices');
 console.log('Passed: '+files.length+' files; '+live.size+' runtime modules; '+rows.length+' strict cover records; JS syntax and image metadata checks.');

@@ -16,6 +16,10 @@ let lastPointerMove = -Infinity, previousClient = null, pointerInside = false;
 const pointer = { x: 0, y: 0, active: false };
 const stats = { ready: false, loadingProgress: 0, introProgress: 1, frames: 0, fps: 0, displacedPoints: 0, maxOffset: 0, errors: [] };
 let introAnimation = null;
+let fallback = false;
+// The intro runs on WebGL 2. Without it (hardware acceleration off, old or
+// in-app browsers) fall back to the plain homepage instead of an endless loader.
+const hasWebGL2 = () => { try { return !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch { return false; } };
 let scatterSettled = true;
 let renderer, scene, camera, cloud, offsetAttribute, positions, offsets, seeds, movingPoints;
 let movingCount = 0, recoveryNeedsScan = false;
@@ -26,7 +30,7 @@ let homeVisible = true, presentationVisible = true;
 const frameListeners = new Set();
 const homeSection = document.querySelector('.homepage');
 function syncCanvasLoop() {
-  const active = (introAnimation || (homeVisible && presentationVisible)) && !document.hidden && !contextLost;
+  const active = !fallback && (introAnimation || (homeVisible && presentationVisible)) && !document.hidden && !contextLost;
   if (!active) { cancelAnimationFrame(animationFrame); animationFrame = 0; leave(); }
   else if (stats.ready && !animationFrame) { lastTime = performance.now(); animationFrame = requestAnimationFrame(animate); }
 }
@@ -289,6 +293,11 @@ function animate(now) {
 }
 
 async function init() {
+  if (!hasWebGL2()) {
+    fallback = true; stats.ready = true; stats.loadingProgress = 1; status.hidden = true;
+    document.documentElement.dataset.pointcloud = 'fallback';
+    return;
+  }
   try {
     renderer = new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
     renderer.setClearColor(palette['site-background'],1);
@@ -357,14 +366,14 @@ pointcloudReady.catch(() => {});
 // Copy a rendered frame while the WebGL drawing buffer is valid. The zoom keeps
 // this viewport-sized image, so reversing never needs a new point-cloud load.
 export function capturePointcloud(context, targetWidth, targetHeight) {
-  if (!stats.ready || contextLost) return false;
+  if (fallback || !stats.ready || contextLost) return false;
   renderer.render(scene, camera);
   context.drawImage(canvas, 0, 0, targetWidth, targetHeight);
   return true;
 }
 
 export function revealFromNumber(number, onText) {
-  if (reducedMotion.matches) { onText(); return Promise.resolve(); }
+  if (reducedMotion.matches || fallback || !cloud) { onText(); return Promise.resolve(); }
   const box = number.getBoundingClientRect();
   const style = getComputedStyle(number);
   const surface = document.createElement('canvas');
